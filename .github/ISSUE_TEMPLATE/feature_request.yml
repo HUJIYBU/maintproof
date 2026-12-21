@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest a factual, read-only improvement to MaintProof.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Describe the maintainer need, not only the proposed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should MaintProof do differently?
+    validations:
+      required: true
+  - type: textarea
+    id: honesty
+    attributes:
+      label: What would this prove — and what could it mislead people about?
+      description: New data sources must state their limits and must not imply official eligibility.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, formats, or data sources you considered.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This request keeps MaintProof read-only and factual.
+          required: true
+        - label: I have not included tokens, private data, or personal information.
+          required: true

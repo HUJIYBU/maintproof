@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">MaintProof mark</title>
+  <desc id="desc">A shield with a check mark on a dark rounded square.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102d3d"/>
+      <stop offset="1" stop-color="#08131f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="64" fill="url(#bg)"/>
+  <path d="M128 48 L203 75 V117 C203 160 171 191 128 207 C85 191 53 160 53 117 V75 Z" fill="#0d3440" stroke="url(#accent)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M91 123 L119 151 L169 95" fill="none" stroke="#99f6e4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

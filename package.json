@@ -1,0 +1,56 @@
+{
+  "name": "maintproof",
+  "version": "0.1.0",
+  "description": "Turn public GitHub history into an honest, evidence-backed maintainer brief for open-source funding applications.",
+  "type": "module",
+  "bin": {
+    "maintproof": "bin/maintproof.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "assets",
+    "docs",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/maintproof.js",
+    "test": "node --test",
+    "test:single": "node --test --test-isolation=none",
+    "prepublishOnly": "npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "github",
+    "open-source",
+    "maintainers",
+    "maintainer-tools",
+    "funding",
+    "codex",
+    "evidence",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HUJIYBU/maintproof.git"
+  },
+  "homepage": "https://github.com/HUJIYBU/maintproof#readme",
+  "bugs": {
+    "url": "https://github.com/HUJIYBU/maintproof/issues"
+  },
+  "license": "MIT",
+  "author": "MaintProof contributors"
+}
