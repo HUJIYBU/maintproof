@@ -235,6 +235,27 @@ test('treats releases in a truncated list as unknown rather than as a confirmed 
   assert.equal(report.nextSteps.join(' ').includes('No GitHub Releases were found'), false);
 });
 
+test('uses singular wording when counts are exactly one', () => {
+  const report = buildReport(
+    makeSnapshot({
+      repository: { stars: 1, forks: 1 },
+      contributors: { count: 1, available: true, reason: null },
+      activity: {
+        commitsRecent: 1,
+        mergedPullRequestsRecent: 1,
+        issuesClosedRecent: 1,
+        issuesOpenedRecent: 1,
+      },
+      releases: { publishedAnnual: 1, stableAnnual: 1 },
+    }),
+  );
+  const usage = report.assessment.signals.find((signal) => signal.id === 'usage-adoption');
+  assert.match(usage.finding, /1 star, 1 fork, and 1 contributor are public context/);
+  assert.match(report.draftSummary.text, /it has 1 star, 1 fork, and 1 contributor\./);
+  assert.match(report.draftSummary.text, /1 commit, 1 merged PR, and 1 issue closed\./);
+  assert.match(report.draftSummary.text, /We published 1 release in the last 12 months\./);
+});
+
 test('reports zero issue activity without inventing missing issue closures', () => {
   const report = buildReport(
     makeSnapshot({

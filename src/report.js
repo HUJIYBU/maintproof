@@ -146,10 +146,12 @@ function applicantSignals(repository, metrics) {
   const topics = repository.topics.length
     ? `Declared topics: ${repository.topics.join(', ')}.`
     : 'No topics declared.';
+  const stars = `${fmt(repository.stars)} ${plural(repository.stars, 'star')}`;
+  const forks = `${fmt(repository.forks)} ${plural(repository.forks, 'fork')}`;
   const adoptionContext =
     metrics.contributors === null
-      ? `${fmt(repository.stars)} stars and ${fmt(repository.forks)} forks are public context, not proof of adoption. GitHub could not list contributors for this very large repository.`
-      : `${fmt(repository.stars)} stars, ${fmt(repository.forks)} forks, and ${fmt(metrics.contributors)} contributors are public context, not proof of adoption.`;
+      ? `${stars} and ${forks} are public context, not proof of adoption. GitHub could not list contributors for this very large repository.`
+      : `${stars}, ${forks}, and ${fmt(metrics.contributors)} ${plural(metrics.contributors, 'contributor')} are public context, not proof of adoption.`;
 
   return [
     {
